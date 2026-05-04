@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monstitos — Handmade Monster Friends</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Nunito:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet" />
+  <style>
+    /* ===================== ROOT VARIABLES ===================== */
+    :root {
+      --pink:    #FF5FA0;
+      --yellow:  #FFD93D;
+      --teal:    #00C9B1;
+      --orange:  #FF7B2E;
+      --green:   #3FD44F;
+      --purple:  #A855F7;
+      --red:     #FF3F5B;
+      --navy:    #1A1A3E;
+      --cream:   #FFF8F0;
+      --white:   #FFFFFF;
+
+      --font-display: 'Baloo 2', cursive;
+      --font-body:    'Nunito', sans-serif;
+
+      --shadow-fun: 4px 6px 0px var(--navy);
+      --shadow-card: 6px 8px 0px rgba(26,26,62,0.15);
+      --radius-blob: 60% 40% 55% 45% / 45% 55% 45% 55%;
+      --radius-card: 20px;
+    }
+
+    /* ===================== RESET ===================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--navy);
+      overflow-x: hidden;
+    }
+
+    /* ===================== BACKGROUND DOODLES ===================== */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(255,95,160,0.08) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(0,201,177,0.08) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(255,217,61,0.05) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ===================== NAVBAR ===================== */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 64px;
+      box-shadow: 0 4px 0 var(--pink);
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--yellow);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .nav-logo span { color: var(--pink); }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--white);
+      text-decoration: none;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-links a:hover {
+      background: var(--pink);
+      color: var(--white);
+    }
+    .nav-cta {
+      background: var(--yellow);
+      color: var(--navy) !important;
+      border-radius: 20px;
+      padding: 0.3rem 1.2rem !important;
+      font-weight: 800 !important;
+      box-shadow: 3px 3px 0 var(--orange);
+      transition: transform 0.15s, box-shadow 0.15s !important;
+    }
+    .nav-cta:hover {
+      background: var(--yellow) !important;
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 var(--orange) !important;
+    }
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 26px;
+      height: 3px;
+      background: var(--yellow);
+      border-radius: 3px;
+      transition: transform 0.3s;
+    }
+
+    /* ===================== HERO ===================== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6rem 2rem 4rem;
+      overflow: hidden;
+    }
+    .hero-bg-blobs {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 60% 40% 55% 45% / 45% 55% 45% 55%;
+      opacity: 0.18;
+      animation: blobFloat 8s ease-in-out infinite alternate;
+    }
+    .blob-1 { width: 500px; height: 500px; background: var(--pink);  top: -120px; left: -120px; animation-delay: 0s; }
+    .blob-2 { width: 400px; height: 400px; background: var(--teal);  bottom: -80px; right: -80px; animation-delay: 2s; }
+    .blob-3 { width: 300px; height: 300px; background: var(--yellow); top: 40%; left: 60%; animation-delay: 4s; }
+    @keyframes blobFloat {
+      from { transform: translate(0,0) rotate(0deg); }
+      to   { transform: translate(20px, 30px) rotate(15deg); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      max-width: 1100px;
+      width: 100%;
+    }
+    .hero-text { animation: fadeSlideUp 0.8s ease both; }
+    .hero-badge {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+      box-shadow: var(--shadow-fun);
+      margin-bottom: 1.2rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      margin-bottom: 1.2rem;
+    }
+    .hero-title .line-1 { display: block; color: var(--navy); }
+    .hero-title .line-2 { display: block; color: var(--pink); }
+    .hero-title .line-3 { display: block; color: var(--teal); }
+    .hero-sub {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: #555;
+      max-width: 460px;
+      margin-bottom: 2rem;
+    }
+    .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-body);
+      font-weight: 800;
+      font-size: 1rem;
+      background: var(--pink);
+      color: var(--white);
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 4px 4px 0 var(--red);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-primary:hover { transform: translate(-3px,-3px); box-shadow: 7px 7px 0 var(--red); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-body);
+      font-weight: 800;
+      font-size: 1rem;
+      background: var(--white);
+      color: var(--navy);
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      border: 3px solid var(--navy);
+      box-shadow: 4px 4px 0 var(--navy);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-secondary:hover { transform: translate(-3px,-3px); box-shadow: 7px 7px 0 var(--navy); }
+
+    /* Hero monster showcase */
+    .hero-monsters {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: fadeSlideUp 0.8s 0.2s ease both;
+    }
+    .hero-monster-card {
+      width: 280px;
+      height: 320px;
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      border: 4px solid var(--navy);
+      box-shadow: var(--shadow-card);
+      transform: rotate(-3deg);
+      animation: gentleSway 5s ease-in-out infinite alternate;
+    }
+    .hero-monster-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-floating-tag {
+      position: absolute;
+      background: var(--yellow);
+      border: 3px solid var(--navy);
+      border-radius: 14px;
+      padding: 0.5rem 0.9rem;
+      font-weight: 800;
+      font-size: 0.85rem;
+      box-shadow: 3px 3px 0 var(--navy);
+      animation: floatTag 3s ease-in-out infinite alternate;
+    }
+    .tag-love  { top: 10px; right: -20px; background: var(--pink); color: #fff; animation-delay: 0s; }
+    .tag-hand  { bottom: 30px; left: -30px; background: var(--teal); color: #fff; animation-delay: 1s; }
+    .tag-uniq  { top: 50%; right: -40px; background: var(--green); color: var(--navy); animation-delay: 0.5s; }
+    @keyframes floatTag { from{transform:translateY(0)} to{transform:translateY(-10px)} }
+    @keyframes gentleSway { from{transform:rotate(-3deg)} to{transform:rotate(3deg)} }
+
+    /* ===================== SECTION WRAPPER ===================== */
+    section { position: relative; z-index: 1; }
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+    .section-label {
+      display: inline-block;
+      font-weight: 800;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .section-sub {
+      font-size: 1.05rem;
+      color: #666;
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 3rem;
+    }
+
+    /* ===================== MARQUEE STRIP ===================== */
+    .marquee-strip {
+      background: var(--navy);
+      padding: 0.8rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .marquee-track {
+      display: inline-flex;
+      gap: 2rem;
+      animation: marqueeScroll 20s linear infinite;
+    }
+    .marquee-item {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--yellow);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .marquee-dot { color: var(--pink); font-size: 1.2rem; }
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ===================== PRODUCTS SECTION ===================== */
+    .products-section { background: var(--white); }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+    .product-card {
+      background: var(--cream);
+      border: 3px solid var(--navy);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      position: relative;
+    }
+    .product-card:hover {
+      transform: translate(-4px,-6px) rotate(-1deg);
+      box-shadow: 10px 12px 0 rgba(26,26,62,0.18);
+    }
+    .product-card-img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 3px solid var(--navy);
+    }
+    .product-card-body { padding: 1.2rem; }
+    .product-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+      margin-bottom: 0.5rem;
+      border: 2px solid var(--navy);
+    }
+    .product-name {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+    }
+    .product-desc {
+      font-size: 0.9rem;
+      color: #666;
+      line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .product-price {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--pink);
+    }
+    .product-btn {
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 30px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .product-btn:hover { background: var(--pink); transform: scale(1.05); }
+    .product-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--yellow);
+      color: var(--navy);
+      border: 2px solid var(--navy);
+      border-radius: 50%;
+      width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.72rem;
+      text-align: center;
+      line-height: 1.2;
+      box-shadow: 2px 2px 0 var(--navy);
+    }
+
+    /* ===================== MONSTERS SECTION ===================== */
+    .monsters-section { background: var(--navy); }
+    .monsters-section .section-title { color: var(--yellow); }
+    .monsters-section .section-sub { color: rgba(255,255,255,0.7); }
+    .monsters-section .section-label { background: var(--pink); color: #fff; }
+    .monsters-row {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .monster-card {
+      background: var(--cream);
+      border: 4px solid var(--yellow);
+      border-radius: 24px;
+      width: 220px;
+      flex-shrink: 0;
+      overflow: hidden;
+      box-shadow: 6px 8px 0 var(--yellow);
+      transition: transform 0.2s, box-shadow 0.2s;
+      animation: popIn 0.5s ease both;
+    }
+    .monster-card:nth-child(1) { animation-delay: 0.0s; transform: rotate(-4deg); }
+    .monster-card:nth-child(2) { animation-delay: 0.1s; transform: rotate(2deg); }
+    .monster-card:nth-child(3) { animation-delay: 0.2s; transform: rotate(-2deg); }
+    .monster-card:nth-child(4) { animation-delay: 0.3s; transform: rotate(3deg); }
+    .monster-card:nth-child(5) { animation-delay: 0.4s; transform: rotate(-1deg); }
+    .monster-card:hover {
+      transform: rotate(0deg) translateY(-10px) scale(1.05) !important;
+      box-shadow: 8px 12px 0 var(--yellow);
+    }
+    .monster-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 3px solid var(--yellow);
+    }
+    .monster-card-body {
+      padding: 0.9rem;
+    }
+    .monster-name {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 0.2rem;
+    }
+    .monster-trait {
+      font-size: 0.82rem;
+      color: #888;
+      font-style: italic;
+    }
+    .monster-emoji {
+      font-size: 1.4rem;
+      margin-top: 0.4rem;
+      display: block;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.7) rotate(-5deg); }
+      to   { opacity: 1; }
+    }
+
+    /* ===================== HOW IT'S MADE ===================== */
+    .process-section { background: var(--cream); }
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .process-step {
+      background: var(--white);
+      border: 3px solid var(--navy);
+      border-radius: 20px;
+      padding: 1.8rem 1.4rem;
+      text-align: center;
+      box-shadow: 5px 5px 0 var(--navy);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .process-step:hover {
+      transform: translate(-3px,-4px);
+      box-shadow: 8px 9px 0 var(--navy);
+    }
+    .process-icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+    .process-num {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 800;
+      background: var(--teal);
+      color: #fff;
+      border-radius: 20px;
+      padding: 0.2rem 0.7rem;
+      margin-bottom: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .process-step h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+    }
+    .process-step p { font-size: 0.9rem; color: #666; line-height: 1.5; }
+
+    /* ===================== ABOUT SECTION ===================== */
+    .about-section { background: var(--pink); }
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-text { color: var(--white); }
+    .about-text .section-label { background: var(--white); color: var(--pink); }
+    .about-text .section-title { color: var(--white); }
+    .about-text .section-sub { color: rgba(255,255,255,0.85); max-width: 100%; }
+    .about-fun-facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .fact-card {
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(4px);
+      border: 2px solid rgba(255,255,255,0.5);
+      border-radius: 16px;
+      padding: 1rem;
+      text-align: center;
+    }
+    .fact-card .fact-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--yellow);
+    }
+    .fact-card p { font-size: 0.85rem; color: rgba(255,255,255,0.9); font-weight: 600; }
+    .about-photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .about-photo {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid var(--white);
+      box-shadow: 5px 5px 0 rgba(0,0,0,0.15);
+    }
+    .about-photo:first-child { margin-top: 2rem; }
+    .about-photo img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s;
+    }
+    .about-photo:hover img { transform: scale(1.05); }
+
+    /* ===================== TESTIMONIALS ===================== */
+    .testimonials-section { background: var(--yellow); }
+    .testimonials-section .section-label { background: var(--navy); color: var(--yellow); }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .testimonial-card {
+      background: var(--white);
+      border: 3px solid var(--navy);
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: 5px 5px 0 var(--navy);
+      transition: transform 0.2s;
+    }
+    .testimonial-card:hover { transform: translate(-3px,-3px); }
+    .stars { color: var(--orange); font-size: 1.2rem; margin-bottom: 0.8rem; }
+    .testimonial-text { font-size: 0.95rem; line-height: 1.6; color: #444; margin-bottom: 1rem; font-style: italic; }
+    .testimonial-author { font-weight: 800; font-size: 0.9rem; color: var(--navy); }
+    .testimonial-loc { font-size: 0.8rem; color: #888; }
+
+    /* ===================== CTA SECTION ===================== */
+    .cta-section { background: var(--teal); }
+    .cta-inner {
+      text-align: center;
+      padding: 6rem 2rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .cta-inner .section-label { background: var(--white); color: var(--teal); }
+    .cta-inner .section-title { color: var(--white); margin-bottom: 1rem; }
+    .cta-inner p { color: rgba(255,255,255,0.88); font-size: 1.1rem; margin-bottom: 2rem; }
+    .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-white {
+      background: var(--white);
+      color: var(--teal);
+      font-family: var(--font-body);
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 0.9rem 2.2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      border: 3px solid var(--white);
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.15);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-white:hover { transform: translate(-3px,-3px); box-shadow: 7px 7px 0 rgba(0,0,0,0.15); }
+    .btn-outline-white {
+      background: transparent;
+      color: var(--white);
+      font-family: var(--font-body);
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 0.9rem 2.2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      border: 3px solid var(--white);
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.15);
+      transition: transform 0.15s, background 0.15s;
+    }
+    .btn-outline-white:hover { background: rgba(255,255,255,0.15); transform: translate(-3px,-3px); }
+
+    /* ===================== NEWSLETTER ===================== */
+    .newsletter-section { background: var(--navy); padding: 3rem 2rem; }
+    .newsletter-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .newsletter-inner h3 {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--yellow);
+      margin-bottom: 0.5rem;
+    }
+    .newsletter-inner p { color: rgba(255,255,255,0.7); margin-bottom: 1.5rem; font-size: 0.95rem; }
+    .newsletter-form {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .newsletter-form input {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.8rem 1.2rem;
+      border-radius: 50px;
+      border: 3px solid var(--yellow);
+      background: rgba(255,255,255,0.1);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .newsletter-form input::placeholder { color: rgba(255,255,255,0.5); }
+    .newsletter-form button {
+      background: var(--yellow);
+      color: var(--navy);
+      border: 3px solid var(--yellow);
+      padding: 0.8rem 1.8rem;
+      border-radius: 50px;
+      font-family: var(--font-body);
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 3px 3px 0 var(--orange);
+    }
+    .newsletter-form button:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--orange); }
+
+    /* ===================== FOOTER ===================== */
+    footer {
+      background: #0F0F28;
+      padding: 3rem 2rem 2rem;
+      color: rgba(255,255,255,0.6);
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 2rem;
+    }
+    .footer-brand .nav-logo { font-size: 1.4rem; margin-bottom: 0.8rem; display: inline-flex; }
+    .footer-brand p { font-size: 0.88rem; line-height: 1.6; max-width: 280px; }
+    .footer-col h4 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--yellow);
+      margin-bottom: 0.8rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .footer-col ul a {
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+    .footer-col ul a:hover { color: var(--pink); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .footer-bottom p { font-size: 0.82rem; }
+    .social-links { display: flex; gap: 0.8rem; }
+    .social-link {
+      width: 36px;
+      height: 36px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: background 0.2s;
+    }
+    .social-link:hover { background: var(--pink); }
+
+    /* ===================== MODAL ===================== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal {
+      background: var(--cream);
+      border: 4px solid var(--navy);
+      border-radius: 24px;
+      max-width: 560px;
+      width: 100%;
+      box-shadow: 10px 12px 0 var(--navy);
+      overflow: hidden;
+      animation: modalPop 0.3s ease;
+    }
+    @keyframes modalPop {
+      from { transform: scale(0.8); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+    .modal-img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-bottom: 4px solid var(--navy);
+    }
+    .modal-body { padding: 1.8rem; }
+    .modal-body h2 { font-family: var(--font-display); font-size: 1.8rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .modal-body p { color: #666; line-height: 1.6; margin-bottom: 1.2rem; }
+    .modal-footer { display: flex; gap: 1rem; align-items: center; }
+    .modal-price { font-family: var(--font-display); font-size: 2rem; font-weight: 800; color: var(--pink); }
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--yellow);
+      border: 3px solid var(--navy);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+    .modal-overlay { position: fixed; }
+    .modal { position: relative; }
+
+    /* ===================== ANIMATIONS ===================== */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ===================== CART TOAST ===================== */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--navy);
+      color: var(--white);
+      padding: 1rem 1.5rem;
+      border-radius: 16px;
+      border: 3px solid var(--yellow);
+      box-shadow: 5px 5px 0 var(--yellow);
+      font-weight: 700;
+      font-size: 0.95rem;
+      z-index: 300;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: transform 0.4s, opacity 0.4s;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* ===================== SCROLL TOP ===================== */
+    .scroll-top {
+      position: fixed;
+      bottom: 2rem;
+      left: 2rem;
+      width: 48px;
+      height: 48px;
+      background: var(--pink);
+      color: #fff;
+      border: 3px solid var(--navy);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--navy);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      text-decoration: none;
+    }
+    .scroll-top.visible { opacity: 1; pointer-events: all; }
+    .scroll-top:hover { background: var(--red); }
+
+    /* ===================== RESPONSIVE ===================== */
+    @media (max-width: 768px) {
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: var(--navy); padding: 1rem 2rem; gap: 0.5rem; border-bottom: 3px solid var(--pink); }
+      .nav-links.open { display: flex; }
+      .nav-hamburger { display: flex; }
+      .hero-content { grid-template-columns: 1fr; text-align: center; }
+      .hero-buttons { justify-content: center; }
+      .hero-monsters { margin-top: 2rem; }
+      .hero-floating-tag { display: none; }
+      .about-inner { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 480px) {
+      .monsters-row { gap: 1rem; }
+      .monster-card { width: 160px; }
+      .monster-card img { height: 160px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======= NAVBAR ======= -->
+  <nav>
+    <a href="#" class="nav-logo">🧸 <span>Monster</span>itos</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#products">Shop</a></li>
+      <li><a href="#monsters">Meet Them</a></li>
+      <li><a href="#about">Our Story</a></li>
+      <li><a href="#contact" class="nav-cta">✉️ Contact</a></li>
+    </ul>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ======= HERO ======= -->
+  <section class="hero" id="home">
+    <div class="hero-bg-blobs">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">🌟 100% Handmade with Love</div>
+        <h1 class="hero-title">
+          <span class="line-1">Meet Your</span>
+          <span class="line-2">Colorful</span>
+          <span class="line-3">Monster Friend!</span>
+        </h1>
+        <p class="hero-sub">Every Monstrito is one-of-a-kind — hand-stitched, stuffed with joy, and ready to make someone smile. These are not just toys; they're tiny best friends made with heart. 💕</p>
+        <div class="hero-buttons">
+          <a href="#products" class="btn-primary">🛍️ Shop Now</a>
+          <a href="#monsters" class="btn-secondary">👀 Meet the Gang</a>
+        </div>
+      </div>
+      <div class="hero-monsters">
+        <div class="hero-monster-card">
+          <img src="images/product9.jpeg" alt="Handmade monster doll" />
+        </div>
+        <span class="hero-floating-tag tag-love">Made with ❤️</span>
+        <span class="hero-floating-tag tag-hand">Hand-stitched</span>
+        <span class="hero-floating-tag tag-uniq">Unique!</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= MARQUEE ======= -->
+  <div class="marquee-strip" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <span class="marquee-item">🧵 Handmade <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">🌈 One of a Kind <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">🧸 Felt & Fabric <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">💖 Made with Love <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">✨ Perfect Gift <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">🎨 Artisan Craft <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">🤗 Friendly Monsters <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">🧵 Handmade <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">🌈 One of a Kind <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">🧸 Felt & Fabric <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">💖 Made with Love <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">✨ Perfect Gift <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">🎨 Artisan Craft <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">🤗 Friendly Monsters <span class="marquee-dot">✦</span></span>
+    </div>
+  </div>
+
+  <!-- ======= PRODUCTS ======= -->
+  <section class="products-section" id="products">
+    <div class="section-inner">
+      <span class="section-label" style="background:var(--pink);color:#fff;">🛍️ Shop</span>
+      <h2 class="section-title">Pick Your<br/>New Best Friend</h2>
+      <p class="section-sub">Each Monstrito is handcrafted from colorful felt and fabric, stuffed with love, and ready to bring smiles. No two are exactly alike!</p>
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ======= MONSTERS SECTION ======= -->
+  <section class="monsters-section" id="monsters">
+    <div class="section-inner">
+      <span class="section-label">🎭 Meet the Gang</span>
+      <h2 class="section-title">Our Monster Family</h2>
+      <p class="section-sub">Every Monstrito has a name, a personality, and a superpower. Which one matches your vibe? 🌟</p>
+      <div class="monsters-row" id="monstersRow"></div>
+    </div>
+  </section>
+
+  <!-- ======= HOW IT'S MADE ======= -->
+  <section class="process-section" id="process">
+    <div class="section-inner">
+      <span class="section-label" style="background:var(--orange);color:#fff;">✂️ The Magic Process</span>
+      <h2 class="section-title">How Each Monstrito<br/>Comes to Life</h2>
+      <p class="section-sub">Every monster is made by hand, from cutting the fabric to the final stitch. Pure artisan love in every step.</p>
+      <div class="process-grid">
+        <div class="process-step reveal">
+          <span class="process-icon">✂️</span>
+          <span class="process-num">Step 1</span>
+          <h3>Cut & Choose</h3>
+          <p>We hand-select colorful felt sheets and fabric prints, cutting each shape with care.</p>
+        </div>
+        <div class="process-step reveal">
+          <span class="process-icon">🪡</span>
+          <span class="process-num">Step 2</span>
+          <h3>Stitch & Sew</h3>
+          <p>Each piece is hand-sewn together using colorful embroidery threads and blanket stitches.</p>
+        </div>
+        <div class="process-step reveal">
+          <span class="process-icon">🎨</span>
+          <span class="process-num">Step 3</span>
+          <h3>Decorate & Love</h3>
+          <p>Button eyes, yarn hair, felt hearts, and embroidery give each Monstrito its unique personality.</p>
+        </div>
+        <div class="process-step reveal">
+          <span class="process-icon">🎁</span>
+          <span class="process-num">Step 4</span>
+          <h3>Ready to Adopt!</span></h3>
+          <p>Stuffed with polyester fill, inspected with love, and packed ready to find its forever home.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= ABOUT ======= -->
+  <section class="about-section" id="about">
+    <div class="section-inner">
+      <div class="about-inner">
+        <div class="about-text reveal">
+          <span class="section-label">💕 Our Story</span>
+          <h2 class="section-title">Little Hands,<br/>Big Heart</h2>
+          <p class="section-sub">Monsteritos started as a small creative hobby — stitching colorful felt characters for friends and family. Every single monster is made by hand, with love, patience, and a big smile. We believe handmade gifts carry the warmth and soul that no machine can replicate.</p>
+          <div class="about-fun-facts">
+            <div class="fact-card">
+              <div class="fact-num">100%</div>
+              <p>Handmade & Unique</p>
+            </div>
+            <div class="fact-card">
+              <div class="fact-num">0</div>
+              <p>Two alike — ever!</p>
+            </div>
+            <div class="fact-card">
+              <div class="fact-num">♾️</div>
+              <p>Love per stitch</p>
+            </div>
+            <div class="fact-card">
+              <div class="fact-num">😊</div>
+              <p>Happy customers</p>
+            </div>
+          </div>
+        </div>
+        <div class="about-photos reveal">
+          <div class="about-photo">
+            <img src="images/product3.jpeg" alt="Collection of monsters" />
+          </div>
+          <div class="about-photo">
+            <img src="images/product10.jpeg" alt="Colorful monster doll" />
+          </div>
+          <div class="about-photo">
+            <img src="images/product4.jpeg" alt="Teal orange monster" />
+          </div>
+          <div class="about-photo">
+            <img src="images/product6.jpeg" alt="Red yellow monster" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= TESTIMONIALS ======= -->
+  <section class="testimonials-section" id="testimonials">
+    <div class="section-inner">
+      <span class="section-label">💬 Happy Customers</span>
+      <h2 class="section-title">People Love<br/>Their Monsteritos!</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"I ordered one for my daughter's birthday and she absolutely LOVES it. She takes it everywhere! The quality is amazing for something handmade."</p>
+          <div class="testimonial-author">Sarah M.</div>
+          <div class="testimonial-loc">🇺🇸 Miami, FL</div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"These are the cutest things I have ever seen. Got the teal one as a gift for my friend and she immediately named it and keeps it on her desk at work!"</p>
+          <div class="testimonial-author">Carlos R.</div>
+          <div class="testimonial-loc">🇲🇽 Mexico City</div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"The attention to detail is incredible — the embroidery, the button eyes, the yarn hair. You can feel the love in every stitch. Totally worth it!"</p>
+          <div class="testimonial-author">Emily K.</div>
+          <div class="testimonial-loc">🇨🇦 Toronto, ON</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= CTA ======= -->
+  <section class="cta-section" id="contact">
+    <div class="cta-inner">
+      <span class="section-label">🎉 Ready?</span>
+      <h2 class="section-title">Find Your Monster<br/>Match Today!</h2>
+      <p>Every Monstrito is waiting to be adopted. They're friendly, colorful, and they make the best companions. Don't leave them lonely! 🥺</p>
+      <div class="cta-buttons">
+        <a href="#products" class="btn-white">🛍️ Shop the Collection</a>
+        <a href="mailto:hello@monsteritos.com" class="btn-outline-white">✉️ Custom Order</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= NEWSLETTER ======= -->
+  <div class="newsletter-section">
+    <div class="newsletter-inner">
+      <h3>🎨 New Monsteritos Drop!</h3>
+      <p>Subscribe and be the first to know when new creations are ready to adopt.</p>
+      <form class="newsletter-form" onsubmit="handleSubscribe(event)">
+        <input type="email" placeholder="your@email.com" required />
+        <button type="submit">Subscribe 🌟</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======= FOOTER ======= -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">🧸 <span>Monster</span>itos</a>
+        <p>Handcrafted monster friends made with love, one stitch at a time. Every piece is unique, just like the person who adopts them.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#products">Shop</a></li>
+          <li><a href="#monsters">Meet the Gang</a></li>
+          <li><a href="#about">Our Story</a></li>
+          <li><a href="#process">How It's Made</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">TikTok</a></li>
+          <li><a href="mailto:hello@monsteritos.com">Email Us</a></li>
+          <li><a href="#">Custom Orders</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Monsteritos. All rights reserved. Made with 💕 and lots of felt.</p>
+      <div class="social-links">
+        <a href="#" class="social-link" aria-label="Instagram">📸</a>
+        <a href="#" class="social-link" aria-label="TikTok">🎵</a>
+        <a href="mailto:hello@monsteritos.com" class="social-link" aria-label="Email">✉️</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======= MODAL ======= -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal" id="modal">
+      <button class="modal-close" onclick="closeModalBtn()">✕</button>
+      <img src="" alt="" class="modal-img" id="modalImg" />
+      <div class="modal-body">
+        <h2 id="modalName"></h2>
+        <p id="modalDesc"></p>
+        <div class="modal-footer">
+          <span class="modal-price" id="modalPrice"></span>
+          <button class="btn-primary" onclick="addToCart()" style="border:none;cursor:pointer;">🛒 Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= TOAST ======= -->
+  <div class="toast" id="toast">🎉 Added to cart! Your Monstrito is waiting!</div>
+
+  <!-- ======= SCROLL TOP ======= -->
+  <a href="#home" class="scroll-top" id="scrollTop">↑</a>
+
+  <script>
+    /* ============ DATA ============ */
+    const products = [
+      {
+        img: 'images/product1.jpeg',
+        name: 'Rosie Petal',
+        tag: 'Classic Monster',
+        tagColor: '#FF5FA0',
+        desc: 'Rosie wears a floral pink dress and loves dancing in gardens. She\'s the friendliest Monstrito you\'ll ever meet!',
+        price: '$28',
+        badge: 'NEW!'
+      },
+      {
+        img: 'images/product2.jpeg',
+        name: 'Turquoise King',
+        tag: 'Royal Monster',
+        tagColor: '#00C9B1',
+        desc: 'With his orange yarn crown and rainbow beard, the Turquoise King rules the land of happiness and good vibes.',
+        price: '$32'
+      },
+      {
+        img: 'images/product4.jpeg',
+        name: 'Sunny Cap',
+        tag: 'Sporty Monster',
+        tagColor: '#FF7B2E',
+        desc: 'Sunny loves wearing her teal beret and button eyes. She\'s adventurous, bold, and always ready for fun!',
+        price: '$30',
+        badge: '⭐ FAV'
+      },
+      {
+        img: 'images/product5.jpeg',
+        name: 'Verdín the Artist',
+        tag: 'Creative Monster',
+        tagColor: '#3FD44F',
+        desc: 'Verdín\'s chest is covered in embroidered artworks — hearts, circles, and swirls. He\'s the creative soul of the gang.',
+        price: '$35'
+      },
+      {
+        img: 'images/product6.jpeg',
+        name: 'Scarlet Lashes',
+        tag: 'Glamour Monster',
+        tagColor: '#FF3F5B',
+        desc: 'Scarlet has button eyes with embroidered lashes and a colorful striped sweater. Glamorous and proud!',
+        price: '$33'
+      },
+      {
+        img: 'images/product8.jpeg',
+        name: 'Floral Eyes',
+        tag: 'Mysterious Monster',
+        tagColor: '#A855F7',
+        desc: 'With three googly eyes and a floral print body, Floral Eyes sees the world from three different perspectives.',
+        price: '$31',
+        badge: 'UNIQUE'
+      },
+      {
+        img: 'images/product9.jpeg',
+        name: 'Daisy Dream',
+        tag: 'Cozy Monster',
+        tagColor: '#FF5FA0',
+        desc: 'Daisy Dream is the biggest and coziest of all — stuffed with extra love and ready for long hugs.',
+        price: '$45',
+        badge: 'BIG HUG'
+      },
+      {
+        img: 'images/product10.jpeg',
+        name: 'Confetti Joy',
+        tag: 'Party Monster',
+        tagColor: '#FFD93D',
+        desc: 'Purple yarn hair, mismatched eyes, and a confetti fabric body — Confetti Joy is always ready to celebrate!',
+        price: '$48'
+      }
+    ];
+
+    const monsters = [
+      { img: 'images/product2.jpeg', name: 'The Turquoise King', trait: 'Loves giving bear hugs', emoji: '👑' },
+      { img: 'images/product5.jpeg', name: 'Verdín', trait: 'Dreams in embroidery', emoji: '🎨' },
+      { img: 'images/product4.jpeg', name: 'Sunny Cap', trait: 'Fearless adventurer', emoji: '🧢' },
+      { img: 'images/product9.jpeg', name: 'Daisy Dream', trait: 'Champion napper', emoji: '💤' },
+      { img: 'images/product10.jpeg', name: 'Confetti Joy', trait: 'Always partying', emoji: '🎉' },
+    ];
+
+    /* ============ RENDER PRODUCTS ============ */
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      grid.innerHTML = products.map((p, i) => `
+        <div class="product-card reveal" onclick="openModal(${i})" style="animation-delay:${i*0.08}s">
+          ${p.badge ? `<div class="product-badge">${p.badge}</div>` : ''}
+          <img src="${p.img}" alt="${p.name}" class="product-card-img" onerror="this.style.background='#eee';this.alt='🧸'"/>
+          <div class="product-card-body">
+            <span class="product-tag" style="background:${p.tagColor}22;color:${p.tagColor};border-color:${p.tagColor}">${p.tag}</span>
+            <div class="product-name">${p.name}</div>
+            <div class="product-desc">${p.desc.slice(0, 80)}...</div>
+            <div class="product-footer">
+              <span class="product-price">${p.price}</span>
+              <button class="product-btn" onclick="event.stopPropagation();quickAdd('${p.name}')">+ Add</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      observeReveal();
+    }
+
+    /* ============ RENDER MONSTERS ============ */
+    function renderMonsters() {
+      const row = document.getElementById('monstersRow');
+      row.innerHTML = monsters.map(m => `
+        <div class="monster-card">
+          <img src="${m.img}" alt="${m.name}" onerror="this.style.background='#1A1A3E'"/>
+          <div class="monster-card-body">
+            <div class="monster-name">${m.name}</div>
+            <div class="monster-trait">${m.trait}</div>
+            <span class="monster-emoji">${m.emoji}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ============ MODAL ============ */
+    let currentProduct = null;
+    function openModal(index) {
+      currentProduct = products[index];
+      const p = currentProduct;
+      document.getElementById('modalImg').src = p.img;
+      document.getElementById('modalImg').alt = p.name;
+      document.getElementById('modalName').textContent = p.name;
+      document.getElementById('modalDesc').textContent = p.desc;
+      document.getElementById('modalPrice').textContent = p.price;
+      document.getElementById('modalOverlay').classList.add('active');
+    }
+    function closeModal(e) {
+      if (e.target === document.getElementById('modalOverlay')) closeModalBtn();
+    }
+    function closeModalBtn() {
+      document.getElementById('modalOverlay').classList.remove('active');
+    }
+    function addToCart() {
+      closeModalBtn();
+      showToast(currentProduct ? currentProduct.name : 'Monstrito');
+    }
+    function quickAdd(name) {
+      showToast(name);
+    }
+    function showToast(name) {
+      const toast = document.getElementById('toast');
+      toast.textContent = `🎉 ${name} added! Your new monster friend is waiting!`;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    /* ============ NAV ============ */
+    document.getElementById('hamburger').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    /* ============ NEWSLETTER ============ */
+    function handleSubscribe(e) {
+      e.preventDefault();
+      showToast('You\'re subscribed! 🌟 Welcome to the Monstrito family!');
+      e.target.reset();
+    }
+
+    /* ============ SCROLL REVEAL ============ */
+    function observeReveal() {
+      const els = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+      }, { threshold: 0.1 });
+      els.forEach(el => observer.observe(el));
+    }
+
+    /* ============ SCROLL TOP ============ */
+    window.addEventListener('scroll', () => {
+      const st = document.getElementById('scrollTop');
+      st.classList.toggle('visible', window.scrollY > 400);
+    });
+
+    /* ============ ESC CLOSE ============ */
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalBtn(); });
+
+    /* ============ INIT ============ */
+    renderProducts();
+    renderMonsters();
+    observeReveal();
+  </script>
+</body>
+</html>
